@@ -19,4 +19,14 @@ connectDB().then(() => {
     httpServer.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
     });
+
+    httpServer.on("error", (err) => {
+        if (err.code === "EADDRINUSE") {
+            console.error(`\nPort ${PORT} is already in use.`);
+            console.error(`Run this to free it:  npx kill-port ${PORT}\n`);
+        } else {
+            console.error("Server error:", err.message);
+        }
+        process.exit(1);
+    });
 });
