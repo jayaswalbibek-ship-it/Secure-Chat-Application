@@ -2,9 +2,6 @@
 //  Application-wide constants
 // ─────────────────────────────────────────────────────────────
 
-/** Base URL for the backend REST API */
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-
 /** Key used to persist the JWT in localStorage */
 export const TOKEN_KEY = 'sc_token';
 

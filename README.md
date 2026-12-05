@@ -141,6 +141,21 @@ Secure Chat Application/
 
 ## Getting Started
 
+### Run with Docker
+
+Docker Compose starts the production frontend, API, and MongoDB. Uploaded files and database data are kept in named volumes.
+
+1. Copy `.env.example` to `.env` in the project root and replace `JWT_SECRET` with a long, random secret.
+2. Build and start the services:
+
+```bash
+docker compose up --build -d
+```
+
+Open `http://localhost:8080`. Set `WEB_PORT` in `.env` to use another host port. For access from another hostname or LAN address, set `CLIENT_ORIGIN` to the browser-facing origin as well.
+
+View service logs with `docker compose logs -f`, and stop the services with `docker compose down`. The named volumes remain when stopped; `docker compose down -v` also deletes the database and uploaded files.
+
 ### Prerequisites
 - Node.js 18+
 - MongoDB instance (local or Atlas)
