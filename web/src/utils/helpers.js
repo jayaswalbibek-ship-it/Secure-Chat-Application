@@ -2,7 +2,7 @@
 //  General-purpose helper utilities
 // ─────────────────────────────────────────────────────────────
 import { format, formatDistanceToNow, isToday, isYesterday, parseISO } from 'date-fns';
-import { API_BASE_URL, AVATAR_COLORS, MAX_FILE_SIZE } from './constants';
+import { AVATAR_COLORS, MAX_FILE_SIZE } from './constants';
 
 // ── Date / time ───────────────────────────────────────────────
 
@@ -97,7 +97,9 @@ export function truncate(str = '', maxLen = 40) {
 export function getFileUrl(path = '') {
   if (!path) return '';
   if (path.startsWith('http')) return path;
-  return `${API_BASE_URL}${path}`;
+  // Use a relative URL — Vite dev-server proxies /uploads → backend:5000.
+  // In production the reverse proxy or CDN handles the same path.
+  return path.startsWith('/') ? path : `/${path}`;
 }
 
 /**
